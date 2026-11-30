@@ -309,12 +309,34 @@ class varpot:
             K = 0
         else:
             K = self.A
+        # for i in range(K, len(self.orden)):
+        #     v = self.orden[i]
+        #     if v in self.compiled:
+        #         listi.append(self.compiled[v])
+        #         if self.det[v] and len(self.compiled[v].getvars()) <= L and v in self.compiled[v].getvars():
+        #             listd.append((v, self.compiled[v]))
+        #     if v in self.wait:
+        #         for p in self.wait[v]:
+        #             listi.append(p)
+        #         del self.wait[v]
+
+        #     if v in self.compiled:
+        #         del self.compiled[v]
+        #     del self.posvar[v]
+        #     del self.det[v]
+
+        # for p in listi:
+        #     for (v, q) in listd:
+        #         if not(p == q) and set(q.getvars()) <= set(p.getvars()):
+        #             p = p.combina(q).borra([v])
+        #             print("reduzco ", len(p.getvars()))
+        #     self.insertar(p)
+
         for i in range(K, len(self.orden)):
             v = self.orden[i]
             if v in self.compiled:
                 listi.append(self.compiled[v])
-                if self.det[v] and len(self.compiled[v].getvars()) <= L and v in self.compiled[v].getvars():
-                    listd.append((v, self.compiled[v]))
+                
             if v in self.wait:
                 for p in self.wait[v]:
                     listi.append(p)
@@ -325,12 +347,25 @@ class varpot:
             del self.posvar[v]
             del self.det[v]
 
-        for p in listi:
-            for (v, q) in listd:
-                if not(p == q) and set(q.getvars()) <= set(p.getvars()):
-                    p = p.combina(q).borra([v])
-                    print("reduzco ", len(p.getvars()))
-            self.insertar(p)
+            listi.reverse()
+
+            for i in range(len(listi)):
+                p = listi[i]
+                for v in p.det:
+                    svar = set(p.getvars())
+                    for j in range(i+1, len(listi)):
+                        q = listi[j]
+                        qd = q.det.copy()
+                        if svar <= set(q.getvars()):
+                            h = q.combina(p).borra([v])
+                            if v in qd:
+                                qd.remove(v)
+                            h.det = qd
+                            listi[j] = h
+                            print("reduzco ", len(h.getvars()))
+
+            for q in listi:
+                self.insertar(q)
 
         del self.orden[K:]
         self.A = -1
