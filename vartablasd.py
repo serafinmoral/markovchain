@@ -1264,7 +1264,7 @@ class varpot:
                     return x
 
         
-        miv = min(pos, key=lambda x: self.tadm2(x))
+        miv = min(pos, key=lambda x: self.tadm(x))
         return miv
 
 
