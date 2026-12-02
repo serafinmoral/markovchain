@@ -325,6 +325,8 @@ class varpot:
             del self.posvar[v]
             del self.det[v]
 
+        listd.reverse()
+
         for p in listi:
             for (v, q) in listd:
                 if not(p == q) and set(q.getvars()) <= set(p.getvars()):
@@ -1264,13 +1266,13 @@ class varpot:
                     return x
 
         
-        miv = min(pos, key=lambda x: self.tadm(x))
+        miv = min(pos, key=lambda x: self.tadm2(x))
         return miv
 
 
     def choose(self, pos):
         
-        miv = max(pos, key=lambda x: self.tadm(x))
+        miv = max(pos, key=lambda x: self.tadm2(x))
         return miv
     
 
