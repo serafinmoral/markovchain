@@ -325,7 +325,6 @@ class varpot:
             del self.posvar[v]
             del self.det[v]
 
-        listd.reverse()
 
         for p in listi:
             for (v, q) in listd:
