@@ -670,7 +670,7 @@ class varpot:
             else:
                 self.parent[v] = -1
 
-    def compile(self, verb=True, H=10, cxt = []):
+    def compile(self, verb=True, H=5, cxt = []):
         print(cxt)
         self.Q = H
         if self.contradict:
