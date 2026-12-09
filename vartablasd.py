@@ -715,7 +715,7 @@ class varpot:
             if count == 2 and self.Q == 25:
                 break
             elif count == 2 and self.Q<25:
-                self.Q+=1
+                self.Q+=2
                 count = 0
             
             
