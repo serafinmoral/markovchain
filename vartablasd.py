@@ -721,7 +721,8 @@ class varpot:
                 count = 0
 
             elif count == 4 and self.Q<=10:
-            
+                self.Q+=1
+                count = 0
 
         
 
