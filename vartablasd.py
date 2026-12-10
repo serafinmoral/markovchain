@@ -670,12 +670,14 @@ class varpot:
             else:
                 self.parent[v] = -1
 
-    def compile(self, verb=True, H=15, cxt = []):
+    def compile(self, verb=True, H=10, cxt = []):
         print(cxt)
         self.Q = H
         if self.contradict:
             return
         self.compiletotal(verb=False)
+        
+
         print(len(self.orden) - self.A)
         if self.contradict:
             self.A = -1
@@ -714,10 +716,11 @@ class varpot:
                 count = 0
             if count == 2 and self.Q == 25:
                 break
-            elif count == 2 and self.Q<25:
-                self.Q+=2
+            elif count == 2 and 10<self.Q<25:
+                self.Q+=1
                 count = 0
-            
+
+            elif count == 4 and self.Q<=10:
             
 
         
