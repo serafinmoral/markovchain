@@ -1545,7 +1545,7 @@ class varpot:
 
             for p in self.tablas[var]:
                             q = p.reduce(v)
-                            self.insertar(q)
+                            res.insertar(q)
         
         res.orden = self.orden.copy()
         res.posvar = self.posvar.copy()
