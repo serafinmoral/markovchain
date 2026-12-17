@@ -720,7 +720,7 @@ class varpot:
                 self.Q+=1
                 count = 0
 
-            elif count == 4 and self.Q<=10:
+            elif count == 8 and self.Q<=10:
                 self.Q+=1
                 count = 0
 
@@ -1497,7 +1497,7 @@ class varpot:
                     return False
         return True
 
-    def reduce(self, v):
+    def reduce(self, v, partial = False):
         var = abs(v)
         res = varpot()
         if self.contradict:
@@ -1508,6 +1508,11 @@ class varpot:
         if -v in self.unit:
             res.anula()
             return res
+        
+        if partial:
+
+
+        
         for w in self.compile:
             p = self.compile[w]
             if not var == w:
