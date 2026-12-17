@@ -1512,15 +1512,15 @@ class varpot:
 
 
         
-        for w in self.compile:
-            p = self.compile[w]
+        for w in self.compiled:
+            p = self.compiled[w]
             if not var == w:
                 if var in p.getvars():
-                    res.compile[w] = p.reduce(v)
+                    res.compiled[w] = p.reduce(v)
                 else:
-                    res.compile[w] = p
+                    res.compiled[w] = p
             else:
-                res.compile[w] = varpot([w])
+                res.compiled[w] = varpot([w])
 
         for w in self.wait:
             res.wait[w] = []
