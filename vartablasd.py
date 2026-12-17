@@ -714,7 +714,7 @@ class varpot:
                 count+= 1
             else:
                 count = 0
-            if count == 2 and self.Q == 25:
+            if count == 2 and self.Q == 11:
                 break
             elif count == 2 and 10<self.Q<25:
                 self.Q+=1
@@ -1527,9 +1527,9 @@ class varpot:
             for p in self.wait[w]:
                 if var in p.getvars():
                     q = p.reduce(v)
-                    self.insertar(q)
+                    res.insertar(q)
                 else:
-                    self.wait[w].append(p)
+                    res.wait[w].append(p)
 
         if not var in self.tablas:
             for w in self.tablas:
@@ -1549,6 +1549,7 @@ class varpot:
         
         res.orden = self.orden.copy()
         res.posvar = self.posvar.copy()
+        res.svars = self.svars.copy()
         res.w = self.w
         res.Q = self.Q
         res.A = self.A
