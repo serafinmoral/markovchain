@@ -1508,8 +1508,7 @@ class varpot:
         if -v in self.unit:
             res.anula()
             return res
-        
-        if partial:
+
 
 
         
