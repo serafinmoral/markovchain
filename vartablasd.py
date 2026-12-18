@@ -720,7 +720,7 @@ class varpot:
                 self.Q+=1
                 count = 0
 
-            elif count == 8 and self.Q<=10:
+            elif count == 4 and self.Q<=10:
                 self.Q+=1
                 count = 0
 
@@ -1374,11 +1374,8 @@ class varpot:
         res.Q = self.Q
         res.A = self.A
 
-        
-        res.compiled = self.compiled.copy()
-
-        for v in self.wait:
-            res.wait[v] = self.wait[v].copy()
+        if self.compiled:
+            res.compiled = self.compiled.copy()
         
         return res
 
@@ -1497,64 +1494,9 @@ class varpot:
                     return False
         return True
 
-    def reduce(self, v, partial = False):
-        var = abs(v)
-        res = varpot()
-        if self.contradict:
-            res.contradict = True
-            return res
-        if v in self.unit:
-            return self.copia()
-        if -v in self.unit:
-            res.anula()
-            return res
-
-
-
-        
-        for w in self.compiled:
-            p = self.compiled[w]
-            if not var == w:
-                if var in p.getvars():
-                    res.compiled[w] = p.reduce(v)
-                else:
-                    res.compiled[w] = p
-            else:
-                res.compiled[w] = varpot([w])
-
-        for w in self.wait:
-            res.wait[w] = []
-            for p in self.wait[w]:
-                if var in p.getvars():
-                    q = p.reduce(v)
-                    res.insertar(q)
-                else:
-                    res.wait[w].append(p)
-
-        if not var in self.tablas:
-            for w in self.tablas:
-                res.tablas[w] = self.tablas[w].copy()
-        else:
-            
-            for w in self.tablas:
-                if not w == var:
-                    res.tablas[w] = []
-                    for p in self.tablas[w]:
-                        if not var in p.getvars():
-                            res.tablas[w].append(p)
-
-            for p in self.tablas[var]:
-                            q = p.reduce(v)
-                            res.insertar(q)
-        
-        res.orden = self.orden.copy()
-        res.posvar = self.posvar.copy()
-        res.svars = self.svars.copy()
-        res.w = self.w
-        res.Q = self.Q
-        res.A = self.A
-
-        
+    def reduce(self, v):
+        res = self.copia()
+        res.insertvar(v)
         return res
         
     def tosecond(self):
@@ -2811,3 +2753,4 @@ class varpot:
         va = pesos2 / N - me * me
 
         return (ceros, me, va, sumw)
+    
