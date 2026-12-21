@@ -410,7 +410,7 @@ class varpot:
         for p in lista:
             self.eliminar(p)
         if size > self.Q and wait:
-            list2 = self.moreinforma(lista)
+            list2 = self.moreinforma(lista,var)
             if list2:
                 if self.A == -1:
                     self.A = len(self.orden)
