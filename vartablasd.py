@@ -400,6 +400,7 @@ class varpot:
             q = min(lista3, key=lambda x: x.combina(p).tabla.sum().item() )
             p = p.combina(q)
             total.update(set(q.getvars()))
+            lista2.remove(q)
         lista.append(p)
         return lista2
 
