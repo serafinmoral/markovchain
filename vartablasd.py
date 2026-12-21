@@ -388,7 +388,7 @@ class varpot:
         total = set()
         p = min(
             lista2,
-            key=lambda x: (x.borram([var]).tabla.sum().item()/(2**len(x.getvars())) if isinstance(x.tabla, torch.Tensor) else int(x.tabla)) / (2**len(x.getvars()))
+            key=lambda x: (x.borram([var]).tabla.sum().item() if isinstance(x.tabla, torch.Tensor) else int(x.tabla)) / (2**len(x.getvars()))
         )
         lista2.remove(p)
         lista.append(p)
@@ -410,7 +410,7 @@ class varpot:
         for p in lista:
             self.eliminar(p)
         if size > self.Q and wait:
-            list2 = self.moreinforma(lista,var)
+            list2 = self.moreinforam(lista,var)
             if list2:
                 if self.A == -1:
                     self.A = len(self.orden)
