@@ -391,17 +391,15 @@ class varpot:
             key=lambda x: (x.tabla.sum().item() if isinstance(x.tabla, torch.Tensor) else int(x.tabla)) / (2**len(x.getvars()))
         )
         lista2.remove(p)
-        
+        lista.append(p)
         total.update(set(p.getvars()))
         while lista2:
-            lista3 = [x for x in lista2 if len(total.union(set(x.getvars())))<=self.Q]
-            if not lista3:
+            p = min(lista2, key=lambda x: len(total.union(set(x.getvars()))))
+            if len(total.union(set(p.getvars()))) > self.Q:
                 break
-            q = min(lista3, key=lambda x: x.combina(p).tabla.sum().item() )
-            p = p.combina(q)
-            total.update(set(q.getvars()))
-            lista2.remove(q)
-        lista.append(p)
+            total.update(set(p.getvars()))
+            lista2.remove(p)
+            lista.append(p)
         return lista2
 
     def compilevar(self, var, nondet=False, wait=False, test=True, verb=True):
