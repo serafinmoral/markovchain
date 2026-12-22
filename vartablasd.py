@@ -2,6 +2,8 @@
 import torch
 import utils as u
 from tablaClausulas import nodoTabla, tableunit
+from time import time,sleep
+
 
 
 def computesize(lista):
@@ -240,6 +242,11 @@ class varpot:
 
         if self.A != -1:
             print("No he terminado ")
+            for x in self.orden:
+                if x in self.wait and self.wait[x]:
+                    print(x, len(self.wait))
+            sleep(5)
+                    
             self.preset(total=False)
             remain = self.svars - set(self.orden)
             remain = remain - set(map(abs, self.unit))
