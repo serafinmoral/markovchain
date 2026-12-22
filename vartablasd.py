@@ -244,7 +244,7 @@ class varpot:
             print("No he terminado ")
             for x in self.orden:
                 if x in self.wait and self.wait[x]:
-                    print(x, len(self.wait))
+                    print(x, len(self.wait[x]))
             sleep(5)
                     
             self.preset(total=False)
